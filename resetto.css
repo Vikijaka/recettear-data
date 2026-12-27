@@ -1,0 +1,287 @@
+html, body {
+    width:100%;
+    height:100%;
+    margin:0px;
+    border-width:0px;
+    overflow:hidden;
+    background-color:#5B423B;
+    color:#D2AA8F;
+    font-size:1em;
+
+    min-width:740px;
+    min-height:540px;
+}
+
+table {
+    width:100%;
+    height:100%;
+}
+
+table th {
+    text-align:left;
+}
+
+#header, #footer, #data {
+width:100%;
+left:0%;
+}
+
+#header {
+height:7%;
+position:absolute;
+top:0%;
+background-color:#634841;
+}
+
+#footer {
+height:8%;
+position:absolute;
+top:92%;
+background-color:#634841;
+}
+
+#data {
+height:85%;
+position:absolute;
+top:7%;
+overflow:auto;
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+#wktk_logo {
+height:100%;
+position:absolute;
+top:0%;
+left:2%;
+cursor:pointer;
+}
+
+#toggle_profitrep {
+height:100%;
+position:absolute;
+top:0%;
+right:1%;
+cursor:pointer;
+}
+
+.cell_name {
+    width:12%;
+    text-align:center;
+}
+
+.popup_left {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    flex-shrink:0;
+}
+
+.popup_right {
+    display:flex;
+    flex-direction:column;
+    padding-right:10px;
+}
+
+.div_portrait {
+    position:relative;
+    height:auto;
+    font-size:3.5em;
+    border:none;
+}
+
+.div_portrait img {
+    height:220px;
+    width:auto;
+    border:3px inset #BFA16C;
+    display:block;
+}
+
+.span_portraitname {
+    position:relative;
+    font-size:3em;
+    display:block;
+    margin-bottom:10px;
+}
+
+.span_readmore {
+    position:absolute;
+    bottom:8px;
+    right:12px;
+    font-style:italic;
+    color:#AB7C6B;
+}
+
+.cell_prices, .cell_priceb {
+    width:7%;
+    text-align:right;
+}
+
+.cell_rep {
+    width:8%;
+    text-align:center;
+}
+
+.cell_budget {
+    width:10%;
+    text-align:right;
+}
+
+.cell_cat {
+    text-align:center;
+}
+
+.cell_prices {
+    background-color:#3B4D5B;
+}
+
+.cell_priceb {
+    background-color:#455B3B;
+}
+
+.btn_repdown {
+    display:inline-block;
+    width:15px;
+    height:15px;
+    background-image:url('res/min24.png');
+    cursor:pointer;
+}
+
+.btn_repup {
+    display:inline-block;
+    width:15px;
+    height:15px;
+    background-image:url('res/plus24.png');
+    cursor:pointer;
+}
+
+.spn_rep {
+    margin-left:0.5em;
+    margin-right:0.5em;
+}
+
+.spn_hover {
+    border-style:none none dotted none;
+    border-color:#D2AA8F;
+    cursor:pointer;
+}
+
+.spn_hover:hover {
+    color:#F1CFC9;
+    border-color:#F1CFC9;
+}
+
+.popup {
+    display:none;
+    position:fixed;
+    z-index:5;
+    border: 2px outset #4B3B36;
+    background-color:#4B3B36;
+}
+
+.popup_customer {
+    top:9%;
+    height:auto;
+    min-height:510px;
+    max-height:83%;
+    left:13%;
+    width:auto;
+    min-width:480px;
+    max-width:80%;
+    padding:15px 15px 35px 15px;
+    box-sizing:border-box;
+    overflow-y:auto;
+}
+
+.popup_customer[style*="display: block"] {
+    display:flex !important;
+    flex-direction:row;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.popup_wktk {
+    top:20%;
+    height:60%;
+    left:25%;
+    width:50%;
+    overflow:hidden;
+}
+
+.spn_name {
+    cursor:pointer;
+}
+
+/* CSS-Ersatz für fehlendes atmos.png (inkl. Achsenbeschriftung) */
+.div_atmos {
+    width:287px;
+    height:240px;
+    position:relative;
+    background-color:#3C2D28;
+    border:2px inset #BFA16C;
+    box-sizing:border-box;
+    background-image:
+    linear-gradient(to right, transparent 142px, #8C6D62 142px, #8C6D62 143px, transparent 143px),
+    linear-gradient(to bottom, transparent 118px, #8C6D62 118px, #8C6D62 119px, transparent 119px);
+    overflow:hidden;
+}
+
+.div_atmos::before {
+    content:"LIGHT \A \A \A \A \A \A \A \A \A \A \A \A DARK";
+    white-space:pre;
+    position:absolute;
+    top:4px;
+    left:0;
+    width:100%;
+    text-align:center;
+    font-size:0.75em;
+    color:#AB7C6B;
+    pointer-events:none;
+}
+
+.div_atmos::after {
+    content:"GAUDY \00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0\00a0 PLAIN";
+    position:absolute;
+    top:104px;
+    left:6px;
+    font-size:0.75em;
+    color:#AB7C6B;
+    pointer-events:none;
+}
+
+/* CSS-Ersatz für fehlendes target.png */
+.atmos_target {
+    width:18px;
+    height:18px;
+    margin-left:5px;
+    margin-top:5px;
+    border:3px solid #FF6B6B;
+    border-radius:50%;
+    box-sizing:border-box;
+    position:absolute;
+    box-shadow:0 0 4px #000;
+}
+
+.p_misc {
+    position:relative;
+    width:auto;
+    max-width:380px;
+    height:auto;
+    margin:0;
+}
+
+.popup_profitrep {
+    width:350px;
+}
+
+.price_n {
+    color:#D4D4D4;
+}
+
+.price_h {
+    color:#C67C82;
+}
+
+.price_l, .price_c {
+    color:#7C91C6;
+}
